@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */
 #include <linux/module.h>
 #include <linux/kernel.h>
+#include <linux/math64.h>
 #include <linux/init.h>
 #include <linux/platform_device.h>
 #include <linux/fs.h>
@@ -259,7 +260,7 @@ static int get_voltage_value_bmc(unsigned char ch, int *pValue)
 	gain = (buff_gain[ch * 2] << 8) | buff_gain[(ch * 2) + 1];
 	vol_val_fl = 3223 * gain;
 	vol_val = vol_val_fl * (buff[0] << 8 | buff[1]);
-	vol_val = vol_val / 1000000;
+	vol_val = div_u64(vol_val, 1000000);
 	*pValue = vol_val;
 
 	return 0;
