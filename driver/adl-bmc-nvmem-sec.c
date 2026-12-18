@@ -263,7 +263,7 @@ static int adl_bmc_nvmem_write(void *context, unsigned int offset, void *val, si
 				if(size < 16)
 				{
 					u8 data[20] = {0};
-					strncpy(data, val, size);
+					memcpy(data, val, size);
 					ret = WriteODMMem(region, offset + i, data, 16);
 				}
 				else
