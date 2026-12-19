@@ -10,6 +10,7 @@
 #include <linux/regulator/machine.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
+#include <linux/math64.h>
 #include <linux/slab.h>
 #include <linux/cdev.h>
 #include <linux/version.h>
@@ -124,7 +125,7 @@ static int adl_bmc_vm_get_voltage(struct data *vm)
         	gain = (buff_gain[vm->id * 2] << 8) | buff_gain[(vm->id * 2) + 1];
         	vol_val_fl = 3223 * gain;
         	vol_val = vol_val_fl * (buff_hm[0] << 8 | buff_hm[1]);
-        	vol_val = vol_val / 1000000;
+        	vol_val = div_u64(vol_val, 1000000);
         	vm->volt=vol_val;
 		strcpy(vm->volt_desc,bmc_volt_desc[vm->id]);
 	}
@@ -246,7 +247,7 @@ static ssize_t sysfs_show_voltage_log(struct kobject *kobj, struct kobj_attribut
         gain = (buff_gain[voltagenum * 2] << 8) | buff_gain[(voltagenum * 2) + 1];
 	vol_val_fl = 3223 * gain;
         vol_val = vol_val_fl * (buff_hm[0] << 8 | buff_hm[1]);
-        vol_val = vol_val / 1000000;
+        vol_val = div_u64(vol_val, 1000000);
 
         return sprintf(buf,"%llu\n", vol_val);
 }
